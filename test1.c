@@ -7,9 +7,12 @@ typedef struct {
     int maxCommands;
     int history[5];
 } CruiseSystem;
-
+/// @brief 
+/// @param sys 
 void runCar(CruiseSystem *sys);
 void showHistory(CruiseSystem sys);
+
+//////
 
 int main(void)
 {

@@ -32,10 +32,23 @@ void Delay_ms(uint32_t xms)
   * @param  xs 延时时长，范围：0~4294967295
   * @retval 无
   */
+
 void Delay_s(uint32_t xs)
 {
 	while(xs--)
 	{
 		Delay_ms(1000);
 	}
+} 
+void delay_us(uint32_t xus)
+{
+	Delay_us(xus);
+}
+void delay_ms(uint32_t xms)
+{
+	Delay_ms(xms);
+}
+void delay_s(uint32_t xs)
+{
+	Delay_s(xs);
 } 

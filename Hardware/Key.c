@@ -14,7 +14,7 @@ void Key_Init(void)
 	/*GPIO初始化*/
 	GPIO_InitTypeDef GPIO_InitStructure;
 	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IPU;
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_1 | GPIO_Pin_11;
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_1 | GPIO_Pin_0;
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
 	GPIO_Init(GPIOB, &GPIO_InitStructure);						//将PB1和PB11引脚初始化为上拉输入
 }
@@ -37,10 +37,10 @@ uint8_t Key_GetNum(void)
 		KeyNum = 1;												//置键码为1
 	}
 	
-	if (GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_11) == 0)			//读PB11输入寄存器的状态，如果为0，则代表按键2按下
+	if (GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_0) == 0)			//读PB11输入寄存器的状态，如果为0，则代表按键2按下
 	{
 		Delay_ms(20);											//延时消抖
-		while (GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_11) == 0);	//等待按键松手
+		while (GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_0) == 0);	//等待按键松手
 		Delay_ms(20);											//延时消抖
 		KeyNum = 2;												//置键码为2
 	}

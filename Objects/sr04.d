@@ -1,7 +1,7 @@
 .\objects\sr04.o: Hardware\sr04.c
 .\objects\sr04.o: .\Start\stm32f10x.h
 .\objects\sr04.o: .\Start\core_cm3.h
-.\objects\sr04.o: D:\32\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\sr04.o: D:\core\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\sr04.o: .\Start\system_stm32f10x.h
 .\objects\sr04.o: .\User\stm32f10x_conf.h
 .\objects\sr04.o: .\Library\stm32f10x_adc.h

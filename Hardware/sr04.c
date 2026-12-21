@@ -59,7 +59,7 @@ uint16_t SR04_GetDistanceCm(void)
 	uint16_t StartTime;
 	uint16_t EchoTime;
 	uint16_t DistanceCm;
-	static uint16_t Last_DistanceCm = 0;
+	uint16_t Last_DistanceCm = 0;
 
 	/* 给TRIG一个20微秒的高电平，启动测距 */
 	GPIO_SetBits(TRIG_PORT, TRIG_PIN);

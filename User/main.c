@@ -8,6 +8,7 @@
 #include "Key.h"
 #include "LED.h"
 #include "inv_mpu.h"
+#include <stdio.h>
 
 u8 MPU_Get_Gyroscope(short *gx,short *gy,short *gz);
 u8 MPU_Get_Accelerometer(short *ax,short *ay,short *az);
@@ -41,6 +42,7 @@ int main(void)
 	{
 		
 	uint8_t key = Key_GetNum();
+	Delay_ms(20);   // 20ms 发一次，约 50Hz，防止串口刷太快模型抖动
 
 if (key == 1)          // PB1 增加
 {
@@ -52,10 +54,12 @@ else if (key == 2)     // PB0 减小
     if (AlarmThreshold - THRESHOLD_STEP >= THRESHOLD_MIN)
         AlarmThreshold -= THRESHOLD_STEP;
 }
+if (MPU6050_DMP_Get_Data(&Pitch, &Roll, &Yaw) == 0)
+	{
+		Serial_Printf("%.2f,%.2f,%.2f\r\n", Roll, Pitch, Yaw);
+	}
 
-
-MPU6050_DMP_Get_Data(&Pitch,&Roll,&Yaw);    //读取姿态信息(其中偏航角有飘移是正常现象)
-MPU_Get_Gyroscope(&gx,&gy,&gz);
+		MPU_Get_Gyroscope(&gx,&gy,&gz);
 MPU_Get_Accelerometer(&ax,&ay,&az);
 		OLED_ShowSignedNum(2, 1, Pitch, 5);					//OLED显示数据
 		OLED_ShowSignedNum(3, 1, Roll, 5);
